@@ -4,6 +4,7 @@ A web-based Machine Learning application that analyzes three-phase power system 
 
 ## 🔗 Live Application UI/UX
 👉 **[Click Here to Test the Live App Layout]https://electrical-fault-type-predictor.onrender.com
+Note: The live link is hosted on a free tier cloud server. If it hasn't been opened recently, please give it 30–60 seconds to wake up on the first load!
 
 ---
 
