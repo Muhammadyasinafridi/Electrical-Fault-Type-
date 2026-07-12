@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrical Fault Predictor | Live Telemetry Analysis</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            --card-bg: #ffffff;
+            --primary-accent: #2563eb;
+            --danger-accent: #dc2626;
+            --success-accent: #16a34a;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f8fafc;
+            color: #334155;
+            min-height: 100vh;
+        }
+
+        /* Header Navbar */
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* Card Styling */
+        .custom-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card-header-custom {
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Form Controls */
+        .form-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #64748b;
+        }
+
+        .form-control {
+            border-radius: 8px;
+            border: 1.5px solid #e2e8f0;
+            padding: 0.6rem 0.75rem;
+            font-weight: 600;
+            color: #1e293b;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-accent);
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Section Banners */
+        .section-tag {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .tag-current { background-color: #eff6ff; color: #1d4ed8; }
+        .tag-voltage { background-color: #fef2f2; color: #b91c1c; }
+
+        /* Submit Button */
+        .btn-predict {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-predict:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+        }
+
+        /* Prediction Result Box */
+        .result-box {
+            border-radius: 12px;
+            padding: 2rem;
+            width: 100%;
+        }
+
+        .result-box.no-fault {
+            background-color: #f0fdf4;
+            border: 2px solid #bbf7d0;
+            color: #15803d;
+        }
+
+        .result-box.fault-detected {
+            background-color: #fef2f2;
+            border: 2px solid #fecaca;
+            color: #b91c1c;
+        }
+
+        .pulse-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        .pulse-green { background-color: #22c55e; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); animation: pulse-green 1.5s infinite; }
+        .pulse-red { background-color: #ef4444; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); animation: pulse-red 1.5s infinite; }
+
+        @keyframes pulse-green {
+            70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+        @keyframes pulse-red {
+            70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-dark bg-dark py-3 shadow-sm" style="background: var(--bg-gradient) !important;">
+        <div class="container">
+            <span class="navbar-brand fs-4">
+                <i class="fa-solid fa-bolt text-warning me-2"></i>
+                Electrical Fault Diagnostic System
+            </span>
+            <span class="badge bg-outline-light border text-light px-3 py-2 fw-normal">
+                <span class="pulse-dot pulse-green"></span> Model Operational
+            </span>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="row g-4">
+            
+            <div class="col-lg-7">
+                <div class="card custom-card p-4">
+                    <div class="card-header-custom d-flex justify-content-between align-items-center">
+                        <h4 class="m-0 fw-bold text-dark"><i class="fa-solid fa-sliders text-primary me-2"></i>Telemetry Inputs</h4>
+                        <small class="text-muted">3-Phase Parameters</small>
+                    </div>
+
+                    <form action="/predict" method="POST">
+                        
+                        <div class="mb-4">
+                            <span class="section-tag tag-current"><i class="fa-solid fa-wave-square me-1"></i> Phase Currents (Amperes)</span>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Current Ia</label>
+                                    <input type="number" step="0.01" name="ia" class="form-control" required value="{{ ia if ia is defined else 0.0 }}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Current Ib</label>
+                                    <input type="number" step="0.01" name="ib" class="form-control" required value="{{ ib if ib is defined else 0.0 }}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Current Ic</label>
+                                    <input type="number" step="0.01" name="ic" class="form-control" required value="{{ ic if ic is defined else 0.0 }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <span class="section-tag tag-voltage"><i class="fa-solid fa-bolt-lightning me-1"></i> Phase Voltages (Volts)</span>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Voltage Va</label>
+                                    <input type="number" step="0.1" name="va" class="form-control" required value="{{ va if va is defined else 220.0 }}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Voltage Vb</label>
+                                    <input type="number" step="0.1" name="vb" class="form-control" required value="{{ vb if vb is defined else 220.0 }}">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Voltage Vc</label>
+                                    <input type="number" step="0.1" name="vc" class="form-control" required value="{{ vc if vc is defined else 220.0 }}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-predict w-100 fs-5 mt-2">
+                            <i class="fa-solid fa-microchip me-2"></i>Analyze System Fault
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="card custom-card p-4 h-100 d-flex flex-column align-items-center justify-content-center text-center">
+                    <div class="card-header-custom w-100">
+                        <h4 class="m-0 fw-bold text-dark"><i class="fa-solid fa-chart-line text-primary me-2"></i>Diagnostic Status</h4>
+                    </div>
+                    
+                    <div class="w-100 my-auto">
+                        {% if result %}
+                            {% if "No Fault" in result %}
+                                <div class="result-box no-fault text-center">
+                                    <span class="pulse-dot pulse-green mb-2"></span>
+                                    <p class="text-uppercase fw-bold small text-muted mb-1">System Condition</p>
+                                    <h3 class="fw-bold mb-0 text-success">{{ result }}</h3>
+                                </div>
+                            {% else %}
+                                <div class="result-box fault-detected text-center">
+                                    <span class="pulse-dot pulse-red mb-2"></span>
+                                    <p class="text-uppercase fw-bold small text-danger-emphasis mb-1">Warning: Fault Detected</p>
+                                    <h3 class="fw-bold mb-0 text-danger">{{ result }}</h3>
+                                </div>
+                            {% endif %}
+                        {% else %}
+                            <div class="py-4 text-muted">
+                                <i class="fa-solid fa-satellite-dish fa-3x mb-3 text-secondary opacity-50"></i>
+                                <h5 class="fw-semibold">Awaiting Telemetry Data</h5>
+                                <p class="small text-secondary m-0">Input phase currents and voltages on the left and trigger system analysis.</p>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mt-auto pt-3 border-top w-100 text-center">
+                        <small class="text-muted">Inference Model: <strong>DecisionTree Fault Classifier</strong></small>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
