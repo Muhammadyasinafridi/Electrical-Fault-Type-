@@ -6,36 +6,52 @@
     <title>Electrical Fault Predictor | Live Telemetry Analysis</title>
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
         :root {
-            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            --card-bg: #ffffff;
-            --primary-accent: #2563eb;
-            --danger-accent: #dc2626;
-            --success-accent: #16a34a;
+            --primary-accent: #3b82f6;
+            --primary-gradient: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            --card-border: rgba(226, 232, 240, 0.8);
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            background: #f8fafc;
-            color: #334155;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             min-height: 100vh;
+            color: #1e293b;
+            /* Premium Gradient Background with Glow FX */
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(14, 165, 233, 0.15) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(15, 23, 42, 0.9) 0px, #0f172a 100%);
+            background-attachment: fixed;
         }
 
-        /* Header Navbar */
-        .navbar-brand {
-            font-weight: 700;
-            letter-spacing: -0.5px;
+        /* Navbar Styling */
+        .navbar-custom {
+            background: rgba(15, 23, 42, 0.75) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Banner Container */
+        .hero-banner {
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: #f8fafc;
         }
 
         /* Card Styling */
         .custom-card {
-            border: none;
-            border-radius: 16px;
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
 
@@ -47,32 +63,34 @@
 
         /* Form Controls */
         .form-label {
-            font-size: 0.85rem;
-            font-weight: 600;
+            font-size: 0.8rem;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             color: #64748b;
         }
 
         .form-control {
-            border-radius: 8px;
-            border: 1.5px solid #e2e8f0;
-            padding: 0.6rem 0.75rem;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            padding: 0.65rem 0.85rem;
             font-weight: 600;
-            color: #1e293b;
+            color: #0f172a;
+            background-color: #f8fafc;
             transition: all 0.2s ease;
         }
 
         .form-control:focus {
-            border-color: var(--primary-accent);
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+            background-color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
         }
 
         /* Section Banners */
         .section-tag {
             font-size: 0.8rem;
             font-weight: 700;
-            padding: 4px 10px;
+            padding: 6px 12px;
             border-radius: 20px;
             display: inline-block;
             margin-bottom: 12px;
@@ -82,40 +100,40 @@
 
         /* Submit Button */
         .btn-predict {
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            background: var(--primary-gradient);
             border: none;
-            border-radius: 10px;
-            padding: 0.8rem;
-            font-weight: 600;
+            border-radius: 12px;
+            padding: 0.9rem;
+            font-weight: 700;
             letter-spacing: 0.5px;
             transition: all 0.3s ease;
         }
 
         .btn-predict:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
-            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4);
         }
 
         /* Prediction Result Box */
         .result-box {
-            border-radius: 12px;
-            padding: 2rem;
+            border-radius: 16px;
+            padding: 2.2rem;
             width: 100%;
         }
 
         .result-box.no-fault {
             background-color: #f0fdf4;
-            border: 2px solid #bbf7d0;
-            color: #15803d;
+            border: 2px solid #86efac;
+            color: #166534;
         }
 
         .result-box.fault-detected {
             background-color: #fef2f2;
-            border: 2px solid #fecaca;
-            color: #b91c1c;
+            border: 2px solid #fca5a5;
+            color: #991b1b;
         }
 
+        /* Pulse Animations */
         .pulse-dot {
             display: inline-block;
             width: 10px;
@@ -138,26 +156,53 @@
 </head>
 <body>
 
-    <nav class="navbar navbar-dark bg-dark py-3 shadow-sm" style="background: var(--bg-gradient) !important;">
+    <nav class="navbar navbar-dark navbar-custom py-3 sticky-top">
         <div class="container">
             <span class="navbar-brand fs-4">
                 <i class="fa-solid fa-bolt text-warning me-2"></i>
                 Electrical Fault Diagnostic System
             </span>
-            <span class="badge bg-outline-light border text-light px-3 py-2 fw-normal">
-                <span class="pulse-dot pulse-green"></span> Model Operational
+            <span class="badge bg-dark border border-secondary text-light px-3 py-2 fw-normal">
+                <span class="pulse-dot pulse-green"></span> Live Pipeline Operational
             </span>
         </div>
     </nav>
 
-    <div class="container py-5">
+    <div class="container py-4">
+
+        <div class="hero-banner p-4 p-md-5 mb-4 shadow-lg">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <span class="badge bg-primary text-uppercase px-3 py-2 mb-3">Industrial Telemetry Classifier</span>
+                    <h2 class="fw-extrabold text-white mb-3">Real-Time Power Grid Protection</h2>
+                    <p class="text-light opacity-75 lead fs-6 mb-0">
+                        This application utilizes a machine learning engine to monitor 3-phase power transmission telemetry ($I_a, I_b, I_c$ and $V_a, V_b, V_c$). By evaluating real-time phase imbalances, line-to-line variations, and sequence currents ($I_0$), the model automatically identifies line faults—such as <strong>Line-to-Ground (LG)</strong>, <strong>Line-to-Line (LL)</strong>, and <strong>Double Line-to-Ground (LLG)</strong>—enabling predictive grid maintenance and reducing operational downtime.
+                    </p>
+                </div>
+                <div class="col-lg-4 d-none d-lg-block text-center border-start border-secondary ps-4">
+                    <div class="p-3 bg-dark bg-opacity-50 rounded-4 text-start">
+                        <small class="text-uppercase text-muted fw-bold d-block mb-2">Automated Features Computed</small>
+                        <div class="d-flex justify-content-between text-light small mb-1">
+                            <span>Line Voltages:</span> <span class="text-warning font-monospace">Vab, Vbc, Vca</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-light small mb-1">
+                            <span>Line Currents:</span> <span class="text-info font-monospace">Iab, Ibc, Ica</span>
+                        </div>
+                        <div class="d-flex justify-content-between text-light small">
+                            <span>Zero Sequence:</span> <span class="text-danger font-monospace">I0 (Zero-Sum)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="row g-4">
             
             <div class="col-lg-7">
                 <div class="card custom-card p-4">
                     <div class="card-header-custom d-flex justify-content-between align-items-center">
                         <h4 class="m-0 fw-bold text-dark"><i class="fa-solid fa-sliders text-primary me-2"></i>Telemetry Inputs</h4>
-                        <small class="text-muted">3-Phase Parameters</small>
+                        <small class="text-muted fw-semibold">Phase Measurements</small>
                     </div>
 
                     <form action="/predict" method="POST">
@@ -214,29 +259,29 @@
                     <div class="w-100 my-auto">
                         {% if result %}
                             {% if "No Fault" in result %}
-                                <div class="result-box no-fault text-center">
+                                <div class="result-box no-fault text-center shadow-sm">
                                     <span class="pulse-dot pulse-green mb-2"></span>
-                                    <p class="text-uppercase fw-bold small text-muted mb-1">System Condition</p>
+                                    <p class="text-uppercase fw-bold small mb-1 opacity-75">System Condition</p>
                                     <h3 class="fw-bold mb-0 text-success">{{ result }}</h3>
                                 </div>
                             {% else %}
-                                <div class="result-box fault-detected text-center">
+                                <div class="result-box fault-detected text-center shadow-sm">
                                     <span class="pulse-dot pulse-red mb-2"></span>
-                                    <p class="text-uppercase fw-bold small text-danger-emphasis mb-1">Warning: Fault Detected</p>
+                                    <p class="text-uppercase fw-bold small mb-1 opacity-75">Warning: Critical Anomaly</p>
                                     <h3 class="fw-bold mb-0 text-danger">{{ result }}</h3>
                                 </div>
                             {% endif %}
                         {% else %}
                             <div class="py-4 text-muted">
                                 <i class="fa-solid fa-satellite-dish fa-3x mb-3 text-secondary opacity-50"></i>
-                                <h5 class="fw-semibold">Awaiting Telemetry Data</h5>
-                                <p class="small text-secondary m-0">Input phase currents and voltages on the left and trigger system analysis.</p>
+                                <h5 class="fw-semibold text-dark">Awaiting Telemetry Feed</h5>
+                                <p class="small text-secondary m-0">Input phase currents and voltages on the left and trigger system analysis to compute fault states.</p>
                             </div>
                         {% endif %}
                     </div>
 
                     <div class="mt-auto pt-3 border-top w-100 text-center">
-                        <small class="text-muted">Inference Model: <strong>DecisionTree Fault Classifier</strong></small>
+                        <small class="text-muted">Inference Engine: <strong>DecisionTree Fault Classifier</strong></small>
                     </div>
                 </div>
             </div>
